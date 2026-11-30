@@ -55,6 +55,8 @@
     "test:types:dist": "tsc -p test/types/tsconfig.json",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
     "release": "bumpp"
   },
   "devDependencies": {
@@ -64,6 +66,7 @@
     "@types/node": "^26.6.6",
     "bumpp": "^12.3.0",
     "eslint": "^10.14.0",
+    "oxfmt": "^0.80.0",
     "pdfjs-dist": "~6.5.438",
     "rolldown": "^1.3.2",
     "typescript": "^6.0.3",
