@@ -12,12 +12,14 @@ describe('pdfjs-serverless', () => {
     const imagesWithoutDecoders = await decodeImages()
 
     expect(imagesWithoutDecoders).toEqual([null, null])
-    expect(consoleWarnSpy).toHaveBeenCalledWith(expect.stringContaining('Import "pdfjs-serverless/image-decoders"'))
+    expect(consoleWarnSpy).toHaveBeenCalledWith(
+      expect.stringContaining('Import "pdfjs-serverless/image-decoders"'),
+    )
 
     await import('../dist/image-decoders.mjs')
     const imagesWithDecoders = await decodeImages()
 
-    expect(imagesWithDecoders.map(image => image?.width)).toEqual([16, 2])
+    expect(imagesWithDecoders.map((image) => image?.width)).toEqual([16, 2])
   })
 })
 
@@ -29,6 +31,8 @@ async function decodeImages(): Promise<any[]> {
   await page.getOperatorList()
 
   return await Promise.all(
-    ['img_p0_1', 'img_p0_2'].map(name => new Promise<any>(resolve => page.objs.get(name, resolve))),
+    ['img_p0_1', 'img_p0_2'].map(
+      (name) => new Promise<any>((resolve) => page.objs.get(name, resolve)),
+    ),
   )
 }

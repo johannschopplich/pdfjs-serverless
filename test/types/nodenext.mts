@@ -7,5 +7,5 @@ export async function consumeBuiltDeclarations(data: Uint8Array): Promise<string
   const pdf: PDFDocumentProxy = await getDocument({ data }).promise
   const { items } = await (await pdf.getPage(1)).getTextContent()
 
-  return items.filter((item): item is TextItem => 'str' in item).map(item => item.str)
+  return items.filter((item): item is TextItem => 'str' in item).map((item) => item.str)
 }

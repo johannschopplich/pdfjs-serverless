@@ -1,9 +1,15 @@
 import { defineConfig } from 'rolldown'
-import { assertRuntimePatchesFirst, decodersModuleSpecifier, patchPDFJSSource, pdfjsTypes, routeToPonyfills } from './src/rolldown/plugins'
+import {
+  assertRuntimePatchesFirst,
+  decodersModuleSpecifier,
+  patchPDFJSSource,
+  pdfjsTypes,
+  routeToPonyfills,
+} from './src/rolldown/plugins'
 
 export default defineConfig({
   input: {
-    'index': 'src/index.mjs',
+    index: 'src/index.mjs',
     'image-decoders': 'src/image-decoders.mjs',
     'pdfjs-decoders': 'src/decoders/default.mjs',
     'pdfjs-decoders-workerd': 'src/decoders/workerd.mjs',
@@ -42,10 +48,5 @@ export default defineConfig({
       },
     },
   },
-  plugins: [
-    patchPDFJSSource(),
-    routeToPonyfills(),
-    assertRuntimePatchesFirst(),
-    pdfjsTypes(),
-  ],
+  plugins: [patchPDFJSSource(), routeToPonyfills(), assertRuntimePatchesFirst(), pdfjsTypes()],
 })

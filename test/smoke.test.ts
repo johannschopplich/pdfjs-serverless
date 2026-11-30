@@ -22,29 +22,24 @@ describe('pdfjs-serverless', () => {
     const page = await doc.getPage(1)
     await page.getOperatorList()
     const images = await Promise.all(
-      ['img_p0_1', 'img_p0_2'].map(name => new Promise<any>(resolve => page.objs.get(name, resolve))),
+      ['img_p0_1', 'img_p0_2'].map(
+        (name) => new Promise<any>((resolve) => page.objs.get(name, resolve)),
+      ),
     )
 
     expect(consoleWarnSpy).not.toHaveBeenCalled()
-    expect(images.map(({ width, height, data }) => ({
-      width,
-      height,
-      data: Array.from(data),
-    }))).toEqual([
+    expect(
+      images.map(({ width, height, data }) => ({
+        width,
+        height,
+        data: Array.from(data),
+      })),
+    ).toEqual([
       // One bit per pixel: black on the left in the top two rows, on the right in the bottom two.
       {
         width: 16,
         height: 4,
-        data: [
-          0x00,
-          0xFF,
-          0x00,
-          0xFF,
-          0xFF,
-          0x00,
-          0xFF,
-          0x00,
-        ],
+        data: [0x00, 0xff, 0x00, 0xff, 0xff, 0x00, 0xff, 0x00],
       },
       // RGBA: red, blue.
       {
@@ -57,9 +52,7 @@ describe('pdfjs-serverless', () => {
 
   it('decompressSignature restores the outlines compressSignature encoded', async () => {
     const signature = {
-      outlines: [
-        new Float32Array([0, 0, 10, 5, 20, 0]),
-      ],
+      outlines: [new Float32Array([0, 0, 10, 5, 20, 0])],
       areContours: false,
       thickness: 2,
       width: 30,
@@ -70,11 +63,16 @@ describe('pdfjs-serverless', () => {
     expect(await SignatureExtractor.decompressSignature(compressedSignature)).toEqual(signature)
   })
 
-  it.runIf(globalThis.navigator?.userAgent === 'Cloudflare-Workers')('leaves jbig2.wasm and openjpeg.wasm out of #pdfjs-decoders under the workerd condition', async () => {
-    // @ts-expect-error: Dynamic import from package build.
-    const { loadDecoder } = await import('#pdfjs-decoders')
+  it.runIf(globalThis.navigator?.userAgent === 'Cloudflare-Workers')(
+    'leaves jbig2.wasm and openjpeg.wasm out of #pdfjs-decoders under the workerd condition',
+    async () => {
+      // @ts-expect-error: Dynamic import from package build.
+      const { loadDecoder } = await import('#pdfjs-decoders')
 
-    await expect(loadDecoder('jbig2.wasm')).rejects.toThrow('No bundled decoder for jbig2.wasm')
-    await expect(loadDecoder('openjpeg.wasm')).rejects.toThrow('No bundled decoder for openjpeg.wasm')
-  })
+      await expect(loadDecoder('jbig2.wasm')).rejects.toThrow('No bundled decoder for jbig2.wasm')
+      await expect(loadDecoder('openjpeg.wasm')).rejects.toThrow(
+        'No bundled decoder for openjpeg.wasm',
+      )
+    },
+  )
 })

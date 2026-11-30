@@ -33,8 +33,7 @@ import { getDocument } from 'pdfjs-serverless'
 
 export default {
   async fetch(request: Request) {
-    if (request.method !== 'POST')
-      return new Response('Method Not Allowed', { status: 405 })
+    if (request.method !== 'POST') return new Response('Method Not Allowed', { status: 405 })
 
     const data = new Uint8Array(await request.arrayBuffer())
     const document = await getDocument({ data, useSystemFonts: true }).promise
@@ -45,9 +44,7 @@ export default {
       const { items } = await page.getTextContent()
       pages.push({
         pageNumber,
-        content: items.map(item => 'str' in item
-          ? item.str
-          : '').join(' ')
+        content: items.map((item) => ('str' in item ? item.str : '')).join(' '),
       })
     }
 
@@ -70,7 +67,7 @@ import * as canvas from '@napi-rs/canvas'
 import { getDocument } from 'pdfjs-serverless'
 import 'pdfjs-serverless/image-decoders'
 
-(globalThis as Record<PropertyKey, unknown>)[Symbol.for('pdfjs-serverless.canvasModule')] = canvas
+;(globalThis as Record<PropertyKey, unknown>)[Symbol.for('pdfjs-serverless.canvasModule')] = canvas
 
 const data = new Uint8Array(await readFile('document.pdf'))
 const document = await getDocument({ data }).promise

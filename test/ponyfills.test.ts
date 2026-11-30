@@ -20,16 +20,14 @@ describe('ponyfills', () => {
   // A file of its own, so the modules first evaluate here, after the built-ins
   // are gone, and the fallbacks run instead of the natives.
   beforeAll(async () => {
-    for (const [target, key] of builtins)
-      Reflect.deleteProperty(target, key)
+    for (const [target, key] of builtins) Reflect.deleteProperty(target, key)
     // @ts-expect-error: The module has no declarations.
     ponyfills = await import('../src/ponyfills.mjs')
   })
 
   afterAll(() => {
     builtins.forEach(([target, key], index) => {
-      if (descriptors[index])
-        Object.defineProperty(target, key, descriptors[index])
+      if (descriptors[index]) Object.defineProperty(target, key, descriptors[index])
     })
   })
 
@@ -52,16 +50,17 @@ describe('ponyfills', () => {
   it('importing the bundle leaves Uint8Array.fromBase64, Uint8Array.prototype.toBase64, Uint8Array.prototype.toHex and Math.sumPrecise unset', async () => {
     await import('../dist/index.mjs')
 
-    expect(builtins.map(([target, key]) => Object.hasOwn(target, key))).toEqual([false, false, false, false])
+    expect(builtins.map(([target, key]) => Object.hasOwn(target, key))).toEqual([
+      false,
+      false,
+      false,
+      false,
+    ])
   })
 
   // PDF.js fingerprints every document through `toHex`.
   it.each([
-    [
-      'sample.pdf',
-      samplePdf,
-      ['f7d77b3d22b9f92829d49ff5d78b8f28', null],
-    ],
+    ['sample.pdf', samplePdf, ['f7d77b3d22b9f92829d49ff5d78b8f28', null]],
     [
       'sample.pdf with a changed second ID',
       withSecondID(samplePdf, '00112233445566778899AABBCCDDEEFF'),
@@ -77,9 +76,7 @@ describe('ponyfills', () => {
   it('decompressSignature restores the outlines compressSignature encoded', async () => {
     const { SignatureExtractor } = await import('../dist/index.mjs')
     const signature = {
-      outlines: [
-        new Float32Array([0, 0, 10, 5, 20, 0]),
-      ],
+      outlines: [new Float32Array([0, 0, 10, 5, 20, 0])],
       areContours: false,
       thickness: 2,
       width: 30,
