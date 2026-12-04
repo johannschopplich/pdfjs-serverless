@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 // eslint-disable-next-line antfu/no-import-dist
-import { getDocument, SignatureExtractor } from '../dist/index.mjs'
+import { getDocument } from '../dist/index.mjs'
 import imageDecodersPdf from './fixtures/image-decoders.pdf?bytes'
 import samplePdf from './fixtures/sample.pdf?bytes'
 // eslint-disable-next-line antfu/no-import-dist
@@ -50,17 +50,34 @@ describe('pdfjs-serverless', () => {
     ])
   })
 
-  it('decompressSignature restores the outlines compressSignature encoded', async () => {
-    const signature = {
-      outlines: [new Float32Array([0, 0, 10, 5, 20, 0])],
-      areContours: false,
-      thickness: 2,
-      width: 30,
-      height: 10,
-    }
-    const compressedSignature = await SignatureExtractor.compressSignature(signature)
+  it('leaves the viewer layers and their helpers out', async () => {
+    const pdfjs = await import('../dist/index.mjs')
+    const viewerNames = [
+      'AnnotationEditorLayer',
+      'AnnotationEditorUIManager',
+      'AnnotationLayer',
+      'ColorPicker',
+      'DOMSVGFactory',
+      'DrawLayer',
+      'SignatureExtractor',
+      'TextLayer',
+      'TextLayerImages',
+      'TouchManager',
+      'XfaLayer',
+      'renderRichText',
+      'setLayerDimensions',
+    ]
 
-    expect(await SignatureExtractor.decompressSignature(compressedSignature)).toEqual(signature)
+    expect(viewerNames.filter((name) => name in pdfjs)).toEqual([])
+  })
+
+  it('mirrors every PDF.js export on the pdfjsLib global', async () => {
+    const pdfjs = await import('../dist/index.mjs')
+    const pdfjsLib = (globalThis as { pdfjsLib?: object }).pdfjsLib ?? {}
+
+    expect(pdfjsLib).toEqual(
+      Object.fromEntries(Object.entries(pdfjs).filter(([name]) => name !== 'resolvePDFJS')),
+    )
   })
 
   it.runIf(globalThis.navigator?.userAgent === 'Cloudflare-Workers')(

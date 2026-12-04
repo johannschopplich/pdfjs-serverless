@@ -72,21 +72,6 @@ describe('ponyfills', () => {
     const doc = await getDocument({ data }).promise
     expect(doc.fingerprints).toEqual(fingerprints)
   })
-
-  it('decompressSignature restores the outlines compressSignature encoded', async () => {
-    const { SignatureExtractor } = await import('../dist/index.mjs')
-    const signature = {
-      outlines: [new Float32Array([0, 0, 10, 5, 20, 0])],
-      areContours: false,
-      thickness: 2,
-      width: 30,
-      height: 10,
-    }
-
-    // PDF.js encodes signatures through `toBase64` and decodes them through `fromBase64`.
-    const compressedSignature = await SignatureExtractor.compressSignature(signature)
-    expect(await SignatureExtractor.decompressSignature(compressedSignature)).toEqual(signature)
-  })
 })
 
 /** Overwrites the second trailer ID in place, so the cross-reference offsets stay valid. */

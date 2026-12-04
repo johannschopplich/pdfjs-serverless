@@ -2,6 +2,7 @@ import { defineConfig } from 'rolldown'
 import {
   assertRuntimePatchesFirst,
   decodersModuleSpecifier,
+  dropViewer,
   patchPDFJSSource,
   pdfjsTypes,
   routeToPonyfills,
@@ -48,5 +49,11 @@ export default defineConfig({
       },
     },
   },
-  plugins: [patchPDFJSSource(), routeToPonyfills(), assertRuntimePatchesFirst(), pdfjsTypes()],
+  plugins: [
+    patchPDFJSSource(),
+    dropViewer(),
+    routeToPonyfills(),
+    assertRuntimePatchesFirst(),
+    pdfjsTypes(),
+  ],
 })
