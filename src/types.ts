@@ -20,11 +20,15 @@ import type * as PDFJS from './types'
 export declare function resolvePDFJS(): Promise<Omit<typeof PDFJS, 'resolvePDFJS'>>
 
 export type {
+  DocumentInitParameters,
+  PDFOperatorList,
   TextContent,
   TextItem,
   TextMarkedContent,
   TextStyle,
 } from 'pdfjs-dist/types/src/display/api'
+export type { Metadata } from 'pdfjs-dist/types/src/display/metadata'
+export type { OptionalContentConfig } from 'pdfjs-dist/types/src/display/optional_content_config'
 export type {
   OnProgressParameters,
   PageViewport,
