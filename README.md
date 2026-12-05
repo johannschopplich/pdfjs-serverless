@@ -109,10 +109,11 @@ const document = await getDocument({
 ## How It Works
 
 > [!NOTE]
-> `pdfjs-serverless` is built from PDF.js v6.5.438. It requires the global `Iterator` constructor (Safari 18.4+); without it, importing the bundle throws.
+> `pdfjs-serverless` is built from the source of PDF.js v6.5.438. It requires the global `Iterator` constructor (Safari 18.4+); without it, importing the bundle throws.
 
 [Rolldown](https://rolldown.rs/) bundles PDF.js for serverless runtimes with these changes:
 
+- **Build seams** that PDF.js keeps for its own targets point at the bundle's modules: its Node.js utilities take the canvas module set under `pdfjs-serverless.canvasModule`, and its binary data factory and raw import load the bundled image decoders.
 - **Environment detection** is rewritten so that every runtime without a `window` takes PDF.js' Node.js code paths.
 - **Worker inlining** embeds the PDF.js worker directly into the main bundle, since serverless runtimes can't load separate worker files.
 - **Viewer removal** leaves out the text, annotation, XFA, drawing, and editor layers PDF.js offers viewers, plus the helpers that only feed them, since the layers build DOM elements serverless runtimes lack. Build a viewer on `pdfjs-dist` instead.

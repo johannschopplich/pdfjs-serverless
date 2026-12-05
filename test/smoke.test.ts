@@ -1,4 +1,7 @@
-import { describe, expect, it, vi } from 'vitest'
+import type * as PDFJS from 'pdfjs-dist/types/src/pdf'
+import type * as ServerlessPDFJS from 'pdfjs-serverless'
+import type { ViewerExport } from '../src/rolldown/viewer-exports'
+import { describe, expect, expectTypeOf, it, vi } from 'vitest'
 // eslint-disable-next-line antfu/no-import-dist
 import { getDocument } from '../dist/index.mjs'
 import imageDecodersPdf from './fixtures/image-decoders.pdf?bytes'
@@ -50,27 +53,6 @@ describe('pdfjs-serverless', () => {
     ])
   })
 
-  it('leaves the viewer layers and their helpers out', async () => {
-    const pdfjs = await import('../dist/index.mjs')
-    const viewerNames = [
-      'AnnotationEditorLayer',
-      'AnnotationEditorUIManager',
-      'AnnotationLayer',
-      'ColorPicker',
-      'DOMSVGFactory',
-      'DrawLayer',
-      'SignatureExtractor',
-      'TextLayer',
-      'TextLayerImages',
-      'TouchManager',
-      'XfaLayer',
-      'renderRichText',
-      'setLayerDimensions',
-    ]
-
-    expect(viewerNames.filter((name) => name in pdfjs)).toEqual([])
-  })
-
   it('mirrors every PDF.js export on the pdfjsLib global', async () => {
     const pdfjs = await import('../dist/index.mjs')
     const pdfjsLib = (globalThis as { pdfjsLib?: object }).pdfjsLib ?? {}
@@ -92,4 +74,15 @@ describe('pdfjs-serverless', () => {
       )
     },
   )
+})
+
+describe('declarations', () => {
+  it('declare every PDF.js export but the viewer layers', () => {
+    type ServerlessExport = keyof typeof ServerlessPDFJS
+
+    expectTypeOf<
+      Exclude<keyof typeof PDFJS, ServerlessExport | ViewerExport>
+    >().toEqualTypeOf<never>()
+    expectTypeOf<Extract<ServerlessExport, ViewerExport>>().toEqualTypeOf<never>()
+  })
 })

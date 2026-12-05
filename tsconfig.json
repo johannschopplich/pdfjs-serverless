@@ -3,11 +3,15 @@
     "moduleDetection": "force",
     "module": "ESNext",
     "moduleResolution": "Bundler",
+    "paths": {
+      "pdfjs-serverless": ["./src/types.ts"]
+    },
     "resolveJsonModule": true,
     "types": ["node"],
     "noUncheckedIndexedAccess": true,
     "noEmit": true,
     "verbatimModuleSyntax": true,
     "skipLibCheck": true
-  }
+  },
+  "exclude": ["node_modules", "test/types", "vendor"]
 }

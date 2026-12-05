@@ -28,6 +28,7 @@ jobs:
           runtime: node@24
           cache: true
       - run: pnpm run build
+      - run: pnpm run test:types
       - run: pnpm run test:types:dist
       - run: pnpm run lint
       - run: pnpm run format:check

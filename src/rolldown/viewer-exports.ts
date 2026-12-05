@@ -19,3 +19,5 @@ export const viewerExports = [
   'renderRichText',
   'setLayerDimensions',
 ] as const
+
+export type ViewerExport = (typeof viewerExports)[number]
