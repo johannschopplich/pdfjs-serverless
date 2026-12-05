@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest'
 // eslint-disable-next-line antfu/no-import-dist
 import { getDocument } from '../dist/index.mjs'
 import imageDecodersPdf from './fixtures/image-decoders.pdf?bytes'
+import { getImages } from './utils'
 
 // Kept apart from `smoke.test.ts`, which imports the image decoders for its
 // whole module.
@@ -30,9 +31,5 @@ async function decodeImages(): Promise<any[]> {
   const page = await doc.getPage(1)
   await page.getOperatorList()
 
-  return await Promise.all(
-    ['img_p0_1', 'img_p0_2'].map(
-      (name) => new Promise<any>((resolve) => page.objs.get(name, resolve)),
-    ),
-  )
+  return await getImages(page)
 }

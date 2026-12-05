@@ -6,6 +6,7 @@ import { describe, expect, expectTypeOf, it, vi } from 'vitest'
 import { getDocument } from '../dist/index.mjs'
 import imageDecodersPdf from './fixtures/image-decoders.pdf?bytes'
 import samplePdf from './fixtures/sample.pdf?bytes'
+import { getImages } from './utils'
 // eslint-disable-next-line antfu/no-import-dist
 import '../dist/image-decoders.mjs'
 
@@ -24,11 +25,7 @@ describe('pdfjs-serverless', () => {
     const doc = await getDocument({ data: imageDecodersPdf }).promise
     const page = await doc.getPage(1)
     await page.getOperatorList()
-    const images = await Promise.all(
-      ['img_p0_1', 'img_p0_2'].map(
-        (name) => new Promise<any>((resolve) => page.objs.get(name, resolve)),
-      ),
-    )
+    const images = await getImages(page)
 
     expect(consoleWarnSpy).not.toHaveBeenCalled()
     expect(
